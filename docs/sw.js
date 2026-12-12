@@ -1,7 +1,8 @@
-const CACHE_NAME = "pj-cache-v1";
+const CACHE_NAME = "pj-cache-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./devotions.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",

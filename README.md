@@ -19,6 +19,8 @@ Présenter des extraits accompagnés de leur référence, afin d’aider les vis
 - Copie ou partage d’un lien vers un extrait.
 - Recherche ou filtrage par thème, si disponible.
 - Affichage adapté aux téléphones et aux ordinateurs.
+- **Hors ligne & PWA** : Hors ligne, les photos déjà vues s'afficheront normalement, et les textes resteront accessibles à 100 %. *(Sur Chrome Android, tu peux aussi faire `⋮ → Ajouter à l'écran d'accueil` pour l'utiliser comme une application installée.)*
+- **Dévotions & Recherche éditoriale** : page dédiée aux formes de dévotion (`docs/devotions.html`, rappel 15h00 heure locale / `.ics`) et recherche par 12 catégories éditoriales non officielles.
 
 ## Sources et références
 

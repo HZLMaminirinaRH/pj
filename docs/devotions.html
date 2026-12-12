@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dévotions à la Miséricorde divine — Petit Journal</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta name="theme-color" content="#7c2d12">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="assets/logo.png" alt="Logo Diary Kelin'i masimbavy Faustine" class="logo">
+      <div class="header-text">
+        <h1>Dévotions à la Miséricorde divine</h1>
+        <p class="subtitle">Formes de dévotion transmises dans le <em>Petit Journal</em></p>
+      </div>
+      <a href="index.html" class="btn btn-outline" style="margin-left:auto;text-decoration:none;">◀ Extraits</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card glass">
+      <div class="card-body excerpt-text">
+        <div class="meta-row"><span class="ref-badge">1. L’Image</span><span class="lang-badge">Jésus, j’ai confiance en Toi</span></div>
+        <p>Dans le <em>Petit Journal</em>, le Christ demande que soit peinte l’image de sa Miséricorde avec l’inscription « Jésus, j’ai confiance en Toi ». Les deux rayons symbolisent le Sang (rouge) et l’Eau (pâle) jaillis de son Cœur transpercé sur la Croix.</p>
+
+        <div class="meta-row" style="margin-top:1.4rem;"><span class="ref-badge">2. La Fête de la Miséricorde</span><span class="lang-badge">2e dimanche de Pâques</span></div>
+        <p>Célébrée le deuxième dimanche de Pâques (dimanche <em>in albis</em>), cette fête invite à recourir pleinement aux sacrements de la réconciliation et de l’Eucharistie dans un esprit de confiance et de charité envers le prochain.</p>
+
+        <div class="meta-row" style="margin-top:1.4rem;"><span class="ref-badge">3. Le Chapelet de la Miséricorde</span><span class="lang-badge">Prière</span></div>
+        <p>Récité sur un chapelet ordinaire : sur les gros grains, on offre au Père éternel le Corps, le Sang, l’Âme et la Divinité de son Fils ; sur les dix petits grains, on implore sa miséricorde pour nous et pour le monde entier.</p>
+
+        <div class="meta-row" style="margin-top:1.4rem;"><span class="ref-badge">4. L’Heure de la Miséricorde</span><span class="lang-badge">15h00 heure locale</span></div>
+        <p>Chaque jour à 15h00 (heure locale où que vous soyez), l’Église se souvient de la mort du Christ sur la Croix pour s’unir à sa prière, ne fût-ce qu’un bref instant.</p>
+
+        <div class="actions-row" style="flex-direction:column;align-items:flex-start;gap:0.65rem;">
+          <p id="countdown-15h" class="status-line" style="text-indent:0;"></p>
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+            <button id="notif-15h-btn" type="button" class="btn btn-primary">Activer le rappel 15h00</button>
+            <button id="ics-15h-btn" type="button" class="btn btn-outline">Ajouter à mon agenda (15h00 chaque jour)</button>
+          </div>
+          <span id="notif-status" class="toast hidden"></span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="index.html">Retour à la lecture des extraits</a> · Contact : <a href="mailto:hzlmaminirinarh@duck.com">HZLMaminirinaRH</a></p>
+  </footer>
+
+  <script>
+    const cdEl = document.getElementById("countdown-15h");
+    const statusEl = document.getElementById("notif-status");
+    let notifiedToday = "";
+
+    function getNext15h() {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 15, 0, 0, 0);
+      if (now > target) target.setDate(target.getDate() + 1);
+      return { now, target };
+    }
+
+    function updateCountdown() {
+      const { now, target } = getNext15h();
+      const diff = Math.max(0, Math.floor((target - now) / 1000));
+      const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+      const s = String(diff % 60).padStart(2, "0");
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "heure locale";
+      cdEl.textContent = `Prochaine Heure de la Miséricorde (15h00 · ${tz}) dans ${h}h ${m}m ${s}s`;
+
+      const todayKey = now.toISOString().slice(0, 10);
+      if (now.getHours() === 15 && now.getMinutes() === 0 && notifiedToday !== todayKey) {
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("Heure de la Miséricorde (15h00)", {
+            body: "Il est 15h00 dans votre fuseau horaire. Un instant de prière et de confiance.",
+            icon: "assets/logo.png"
+          });
+          notifiedToday = todayKey;
+        }
+      }
+    }
+
+    document.getElementById("notif-15h-btn").addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        statusEl.textContent = "Notifications non supportées par ce navigateur ; utilisez le bouton agenda (.ics).";
+        statusEl.classList.remove("hidden");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      statusEl.textContent = perm === "granted"
+        ? "Notification 15h00 activée (active lorsque l'application est ouverte). Pour une alarme même fermée, ajoutez le rappel agenda (.ics)."
+        : "Autorisation refusée ; utilisez le bouton agenda (.ics) ci-contre.";
+      statusEl.classList.remove("hidden");
+    });
+
+    document.getElementById("ics-15h-btn").addEventListener("click", () => {
+      const pad = (n) => String(n).padStart(2, "0");
+      const d = new Date();
+      const dtStart = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T150000`;
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Diary Kelin'i masimbavy Faustine//FR",
+        "BEGIN:VEVENT",
+        `UID:heure-misericorde-${Date.now()}@pj`,
+        `DTSTART:${dtStart}`,
+        "DURATION:PT5M",
+        "RRULE:FREQ=DAILY",
+        "SUMMARY:Heure de la Miséricorde (15h00)",
+        "DESCRIPTION:Un instant de prière et de confiance (Petit Journal).",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT0M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Il est 15h00 - Heure de la Miséricorde",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "heure-misericorde-15h.ics";
+      a.click();
+    });
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+name: Proposition de correction ou traduction
+description: Soumettre une correction, une nouvelle traduction ou une note sur un extrait du Petit Journal.
+title: "[Contribution] § "
+labels: ["en attente"]
+body:
+  - type: input
+    id: reference
+    attributes:
+      label: Référence de l'extrait (§)
+      description: Numéro du paragraphe et cahier concernés (ex. Cahier 5, § 428).
+    validations:
+      required: true
+  - type: dropdown
+    id: langue
+    attributes:
+      label: Langue
+      options:
+        - Français
+        - Malagasy
+        - Autre langue vernaculaire
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type de proposition
+      options:
+        - Correction
+        - Nouvelle traduction
+        - Note / contexte
+    validations:
+      required: true
+  - type: textarea
+    id: texte
+    attributes:
+      label: Texte proposé
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source / édition de référence et justification (facultatif)
+      description: Indiquez l'édition identifiable utilisée pour vérifier la traduction.
+  - type: checkboxes
+    id: droits
+    attributes:
+      label: Conditions de soumission et droits
+      options:
+        - label: Je confirme pouvoir soumettre cette proposition (elle n'est pas publiée automatiquement et peut être corrigée, refusée ou retirée avant approbation).
+          required: true
+        - label: S'il s'agit d'une traduction personnelle originale, j'autorise sa révision et son éventuelle publication dans ce projet ; je ne prétends pas autoriser l'usage d'un texte tiers dont je ne détiens pas les droits.
+          required: true

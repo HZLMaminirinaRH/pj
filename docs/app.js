@@ -3,6 +3,21 @@ const LANG_CATALOG = [
   { code: "mg", label: "Malagasy", url: "data/petit_journal_mg.json" }
 ];
 
+const EDITORIAL_THEMES = [
+  { label: "Miséricorde divine", keys: ["miséricorde", "misericordieux", "miséricordieux"] },
+  { label: "Confiance en Dieu", keys: ["confiance", "abandon", "abandonne", "volonté"] },
+  { label: "Prière et contemplation", keys: ["prière", "prier", "contemplation", "adoration", "silence"] },
+  { label: "Pardon, conversion et réconciliation", keys: ["pardon", "conversion", "repentir", "péché", "réconciliation"] },
+  { label: "Amour du prochain et œuvres de miséricorde", keys: ["prochain", "charité", "amour", "pauvres", "aumône"] },
+  { label: "Souffrance, épreuves et espérance", keys: ["souffrance", "épreuve", "croix", "douleur", "espérance"], note: "Lecture contextualisée : la souffrance n’est pas à rechercher sans aide." },
+  { label: "Passion du Christ et Eucharistie", keys: ["passion", "eucharistie", "hostie", "sang", "calvaire"] },
+  { label: "Sacrements", keys: ["sacrement", "confession", "communion", "pénitence", "absolution"] },
+  { label: "Marie et les saints", keys: ["marie", "vierge", "mère de dieu", "saint", "anges"] },
+  { label: "Humilité, obéissance et discernement", keys: ["humilité", "humble", "obéissance", "discernement", "orgueil"] },
+  { label: "Vocation", keys: ["vocation", "congrégation", "couvent", "appel", "quotidien"] },
+  { label: "Mort, jugement et espérance éternelle", keys: ["mort", "jugement", "éternité", "éternelle", "ciel", "purgatoire"] }
+];
+
 const state = {
   lang: "fr",
   datasets: {},
@@ -10,7 +25,8 @@ const state = {
   filtered: [],
   index: 0,
   pics: [],
-  lastPic: ""
+  lastPic: "",
+  themeNote: ""
 };
 
 const el = {
@@ -76,9 +92,10 @@ function showToast(msg) {
 
 function render() {
   const total = state.filtered.length;
+  const prefix = state.themeNote ? `${state.themeNote} · ` : "";
   el.status.textContent = total
-    ? `${state.index + 1} / ${total} extrait(s)`
-    : "Aucun extrait trouvé.";
+    ? `${prefix}${state.index + 1} / ${total} extrait(s)`
+    : `${prefix}Aucun extrait trouvé.`;
 
   if (!total) {
     el.refBadge.textContent = "—";
@@ -112,11 +129,18 @@ function render() {
 function applyFilters(targetNumero) {
   const q = el.search.value.trim().toLowerCase();
   const ch = el.chapter.value;
+  const matchedTheme = q ? EDITORIAL_THEMES.find((th) => th.label.toLowerCase().includes(q) || th.keys.some((k) => q === k)) : null;
+  const terms = matchedTheme ? matchedTheme.keys : (q ? [q] : []);
+  state.themeNote = matchedTheme ? (matchedTheme.note ? `Classification éditoriale non officielle — ${matchedTheme.note}` : "Classification éditoriale non officielle") : "";
+
   state.filtered = state.entries.filter((e) => {
     if (ch !== "all" && String(e.chapitreNum) !== ch) return false;
     if (!q) return true;
     if (e.numero.toLowerCase() === q) return true;
-    return e.paragraphes.some((p) => p.toLowerCase().includes(q));
+    return e.paragraphes.some((p) => {
+      const low = p.toLowerCase();
+      return terms.some((term) => low.includes(term));
+    });
   });
 
   if (targetNumero) {

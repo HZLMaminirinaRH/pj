@@ -25,7 +25,21 @@
   <main class="container">
     <section class="controls glass" aria-label="Filtres et navigation">
       <div class="search-row">
-        <input id="search-input" type="search" placeholder="Rechercher un mot ou un n° (§)..." aria-label="Rechercher un extrait">
+        <input id="search-input" type="search" list="theme-suggestions" placeholder="Mot, n° (§) ou thème éditorial..." aria-label="Rechercher un extrait">
+        <datalist id="theme-suggestions">
+          <option value="Miséricorde divine">
+          <option value="Confiance en Dieu">
+          <option value="Prière et contemplation">
+          <option value="Pardon, conversion et réconciliation">
+          <option value="Amour du prochain et œuvres de miséricorde">
+          <option value="Souffrance, épreuves et espérance">
+          <option value="Passion du Christ et Eucharistie">
+          <option value="Sacrements">
+          <option value="Marie et les saints">
+          <option value="Humilité, obéissance et discernement">
+          <option value="Vocation">
+          <option value="Mort, jugement et espérance éternelle">
+        </datalist>
         <select id="chapter-select" aria-label="Filtrer par cahier">
           <option value="all">Tous les cahiers</option>
         </select>
@@ -62,6 +76,7 @@
 
   <footer class="site-footer">
     <p>Les citations doivent être vérifiées dans une édition identifiable. La reproduction et la diffusion du <em>Petit Journal</em> sont soumises aux droits de la Congrégation des Sœurs de Notre-Dame de la Miséricorde.</p>
+    <p><a href="devotions.html">Dévotions &amp; Heure de la Miséricorde (15h00)</a> · <a href="https://github.com/HZLMaminirinaRH/pj/issues/new?template=contribution.yml" target="_blank" rel="noopener">Proposer une correction / traduction</a></p>
     <p>Contact &amp; contributions : <a href="mailto:hzlmaminirinarh@duck.com">HZLMaminirinaRH</a> · Code sous licence Apache-2.0.</p>
   </footer>
 
