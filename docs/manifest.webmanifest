@@ -1,0 +1,15 @@
+{
+  "name": "Diary Kelin'i masimbavy Faustine",
+  "short_name": "Petit Journal",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf6f0",
+  "theme_color": "#7c2d12",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

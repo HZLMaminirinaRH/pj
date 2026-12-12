@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diary Kelin'i masimbavy Faustine</title>
+  <meta name="description" content="Mini application Web pour découvrir et partager des extraits du Petit Journal de sainte Faustine.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta name="theme-color" content="#7c2d12">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="assets/logo.png" alt="Logo Diary Kelin'i masimbavy Faustine" class="logo">
+      <div class="header-text">
+        <h1>Diary Kelin'i masimbavy Faustine</h1>
+        <p class="subtitle">Extraits du <em>Petit Journal</em> de sainte Faustine (Helena Kowalska)</p>
+      </div>
+      <span id="offline-badge" class="badge hidden" aria-live="polite">Hors ligne</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls glass" aria-label="Filtres et navigation">
+      <div class="search-row">
+        <input id="search-input" type="search" placeholder="Rechercher un mot ou un n° (§)..." aria-label="Rechercher un extrait">
+        <select id="chapter-select" aria-label="Filtrer par cahier">
+          <option value="all">Tous les cahiers</option>
+        </select>
+        <select id="lang-select" aria-label="Choisir la langue" class="hidden"></select>
+      </div>
+      <div class="nav-row">
+        <button id="prev-btn" type="button" class="btn">◀ Précédent</button>
+        <button id="random-btn" type="button" class="btn btn-primary">Aléatoire</button>
+        <button id="next-btn" type="button" class="btn">Suivant ▶</button>
+      </div>
+      <p id="status-line" class="status-line"></p>
+    </section>
+
+    <article id="card" class="card glass" aria-live="polite">
+      <div id="pic-wrap" class="pic-wrap hidden">
+        <img id="excerpt-pic" src="" alt="Illustration de l'extrait" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <span id="ref-badge" class="ref-badge">Chargement…</span>
+          <span id="lang-badge" class="lang-badge">FR</span>
+        </div>
+        <div id="excerpt-text" class="excerpt-text">
+          <p>Chargement des extraits…</p>
+        </div>
+        <div class="actions-row">
+          <button id="copy-btn" type="button" class="btn btn-outline">Copier le lien</button>
+          <button id="share-btn" type="button" class="btn btn-outline">Partager</button>
+          <span id="toast" class="toast hidden" role="status"></span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>Les citations doivent être vérifiées dans une édition identifiable. La reproduction et la diffusion du <em>Petit Journal</em> sont soumises aux droits de la Congrégation des Sœurs de Notre-Dame de la Miséricorde.</p>
+    <p>Contact &amp; contributions : <a href="mailto:hzlmaminirinarh@duck.com">HZLMaminirinaRH</a> · Code sous licence Apache-2.0.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

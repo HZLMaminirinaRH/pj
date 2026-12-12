@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8000 8000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b1417"/>
+      <stop offset="100%" stop-color="#0b090b"/>
+    </linearGradient>
+    <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27191d"/>
+      <stop offset="100%" stop-color="#0d0a0c"/>
+    </linearGradient>
+    <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141114"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <linearGradient id="redStream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#b91c1c" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#e5e7eb" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="silverStream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#cbd5e1" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="mixStream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f87171" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#f1f5f9" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#991b1b" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ciel noir sans etoile ni source lumineuse -->
+  <rect width="8000" height="8000" fill="#030305"/>
+
+  <!-- Montagnes lointaines -->
+  <path d="M0,4500 L1100,2600 L2150,3700 L3400,2100 L4550,3500 L5850,2250 L7000,3600 L8000,2800 L8000,8000 L0,8000 Z" fill="url(#mtnFar)"/>
+
+  <!-- Montagnes intermediaires -->
+  <path d="M0,5100 L900,3650 L1950,4350 L2950,3050 L4050,4200 L5150,2950 L6400,4300 L7400,3400 L8000,4000 L8000,8000 L0,8000 Z" fill="url(#mtnMid)"/>
+
+  <!-- Trois sources en cascade se joignant en bas -->
+  <!-- Source gauche (rouge -> argent) -->
+  <path d="M2950,3080 C2820,3900 3250,4700 3450,5650 C3620,6450 3780,7150 3880,8000 L4180,8000 C4060,7100 3880,6400 3680,5600 C3460,4700 3080,3920 3010,3120 Z" fill="url(#redStream)"/>
+
+  <!-- Source centrale (melange rouge et blanc argente) -->
+  <path d="M4020,3580 C3950,4450 4080,5250 4020,6150 C3970,6950 3920,7500 3900,8000 L4220,8000 C4250,7450 4270,6900 4240,6120 C4210,5250 4120,4450 4090,3600 Z" fill="url(#mixStream)"/>
+
+  <!-- Source droite (blanc argente -> rouge) -->
+  <path d="M5150,2980 C5240,3880 4820,4750 4560,5700 C4350,6480 4180,7180 4060,8000 L4360,8000 C4480,7180 4640,6500 4840,5720 C5080,4780 5400,3920 5220,3020 Z" fill="url(#silverStream)"/>
+
+  <!-- Montagnes de premier plan encadrant la confluence -->
+  <path d="M0,5600 L1450,4700 L2850,5900 L3720,7200 L3780,8000 L0,8000 Z" fill="url(#mtnNear)"/>
+  <path d="M8000,5450 L6550,4600 L5100,5850 L4320,7250 L4260,8000 L8000,8000 Z" fill="url(#mtnNear)"/>
+
+  <!-- Bassin de confluence en bas -->
+  <ellipse cx="4080" cy="7960" rx="1450" ry="240" fill="url(#mixStream)" opacity="0.75"/>
+</svg>
