@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Logo Petit Journal" width="220">
+</p>
+
 # Petit Journal — Bot Messenger
 
 Bot Flask connecté à MongoDB et à l'API Facebook Messenger pour envoyer des extraits aléatoires du *Petit Journal*.
