@@ -4,6 +4,8 @@
 
 # Diary Kelin'i masimbavy Faustine
 
+**Version `v1.0.0`** · [Application Web](https://hzlmaminirinarh.github.io/pj/) · [Charte (BRANDING.md)](BRANDING.md)
+
 Mini application Web pour découvrir et partager des extraits du *Petit Journal* de sainte Faustine (Helena Kowalska).
 
 ## Objectif
@@ -29,10 +31,10 @@ Le fait qu’un texte ancien soit dans le domaine public ne signifie pas nécess
 
 ## Installation
 
-1. Cloner le dépôt.
-2. Installer les dépendances : `[commande]`
-3. Lancer l’application : `[commande]`
-4. Ouvrir `[URL locale]` dans un navigateur.
+1. Cloner le dépôt : `git clone https://github.com/HZLMaminirinaRH/pj.git && cd pj`
+2. Lancer l’application Web : `python -m http.server 3000 --directory docs`
+3. Ouvrir `http://localhost:3000` dans un navigateur.
+4. *(Optionnel — Bot Messenger)* : `pip install -r requirements.txt && python app.py`
 
 ## Technologies
 
@@ -47,7 +49,11 @@ Démarche recommandée :
 
 ## Structure du projet
 
-- Décrire ici les principaux dossiers et fichiers (à compléter au fur et à mesure).
+- `docs/` : application Web GitHub Pages (`index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `assets/`, `data/`).
+- `assets/logo.png` : logo principal du dépôt.
+- `app.py` & `tests/` : bot Flask Messenger et tests (`pytest`).
+- `BRANDING.md` : charte éditoriale et visuelle.
+- `LICENSE` & `NOTICE` : licence Apache-2.0 du code et exclusion des contenus tiers.
 
 Architecture envisagée :
 
@@ -90,6 +96,6 @@ Un flux de validation simple pourrait être :
 ## Licence
 
 Le code de ce projet est distribué sous licence Apache-2.0.
-Voir le fichier `LICENSE` pour le texte intégral. Elle ne couvre pas automatiquement les extraits, traductions, images ou autres contenus tiers.
+Voir les fichiers `LICENSE` et `NOTICE` pour le texte intégral. Elle ne couvre pas automatiquement les extraits, traductions, images ou autres contenus tiers.
 
 Copyright 2026 [HZLMaminirinaRH](mailto:hzlmaminirinarh@duck.com).
