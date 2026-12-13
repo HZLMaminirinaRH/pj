@@ -53,3 +53,78 @@
     });
   });
 })();
+
+(() => {
+  const FKEY = "pj_favs_v1";
+  const favBtn = document.getElementById("fav-btn");
+  const listBtn = document.getElementById("fav-list-btn");
+  const countEl = document.getElementById("fav-count");
+  if (!favBtn || !listBtn) return;
+
+  const load = () => { try { return JSON.parse(localStorage.getItem(FKEY) || "[]"); } catch { return []; } };
+  const save = (arr) => localStorage.setItem(FKEY, JSON.stringify(arr));
+  let current = null;
+
+  const sync = () => {
+    const favs = load();
+    if (countEl) countEl.textContent = String(favs.length);
+    const on = current && favs.some((f) => f.numero === current.numero);
+    favBtn.textContent = on ? "★" : "☆";
+    favBtn.classList.toggle("is-fav", Boolean(on));
+    favBtn.title = on ? "Retirer des favoris" : "Ajouter aux favoris";
+  };
+
+  document.addEventListener("pj:render", (e) => {
+    const it = e.detail && e.detail.item;
+    if (!it) return;
+    current = {
+      numero: it.numero,
+      chapitre: it.chapitreTitre,
+      snippet: (it.paragraphes && it.paragraphes[0] ? it.paragraphes[0].slice(0, 85) : "") + "…"
+    };
+    sync();
+  });
+
+  favBtn.addEventListener("click", () => {
+    if (!current) return;
+    const favs = load();
+    const idx = favs.findIndex((f) => f.numero === current.numero);
+    if (idx >= 0) favs.splice(idx, 1);
+    else favs.unshift(current);
+    save(favs);
+    sync();
+  });
+
+  const fdlg = document.createElement("dialog");
+  fdlg.className = "contact-dialog glass";
+  fdlg.innerHTML = '<h3 style="margin:0 0 0.4rem;">Extraits favoris</h3><ul id="fav-ul" class="fav-list"></ul><p id="fav-empty" class="status-line hidden">Aucun extrait enregistré.</p><div style="text-align:right;margin-top:0.8rem;"><button id="fav-close" type="button" class="btn btn-outline">Fermer</button></div>';
+  document.body.appendChild(fdlg);
+
+  const renderDlg = () => {
+    const favs = load();
+    const ul = fdlg.querySelector("#fav-ul");
+    const empty = fdlg.querySelector("#fav-empty");
+    ul.innerHTML = "";
+    empty.classList.toggle("hidden", favs.length > 0);
+    favs.forEach((f) => {
+      const li = document.createElement("li");
+      li.className = "fav-item";
+      const j = document.createElement("button");
+      j.type = "button";
+      j.className = "fav-jump";
+      j.innerHTML = `<strong>§ ${f.numero}</strong> · ${f.chapitre}<small>${f.snippet}</small>`;
+      j.addEventListener("click", () => { if (window.pjJumpTo) window.pjJumpTo(f.numero); fdlg.close(); });
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn btn-outline btn-zoom";
+      del.textContent = "✕";
+      del.addEventListener("click", () => { save(load().filter((x) => x.numero !== f.numero)); sync(); renderDlg(); });
+      li.append(j, del);
+      ul.appendChild(li);
+    });
+  };
+
+  listBtn.addEventListener("click", () => { renderDlg(); fdlg.showModal(); });
+  fdlg.querySelector("#fav-close").addEventListener("click", () => fdlg.close());
+  sync();
+})();

@@ -124,6 +124,7 @@ function render() {
   }
 
   history.replaceState(null, "", `#${state.lang}-${item.numero}`);
+  document.dispatchEvent(new CustomEvent("pj:render", { detail: { item, lang: state.lang } }));
 }
 
 function applyFilters(targetNumero) {
@@ -271,3 +272,5 @@ if ("serviceWorker" in navigator) {
 }
 
 init();
+
+window.pjJumpTo = (num) => { el.search.value = ""; el.chapter.value = "all"; applyFilters(num); render(); };
