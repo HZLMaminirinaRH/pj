@@ -24,6 +24,8 @@ Présenter des extraits accompagnés de leur référence, afin d’aider les vis
 
 - **Favoris & Accessibilité** : marquage d’extraits favoris (`☆` / `★`) enregistrés localement hors ligne pour y revenir à tout moment, plus zoom tactile à deux doigts et boutons `A−` / `A+`.
 
+- **Salon de lecture temps réel** : échanges collectifs avec pseudonyme temporaire aléatoire (`docs/salon.html`), compteur en ligne, purge automatique à 24 h et modération via Cloudflare Worker (`worker/`).
+
 ## Sources et références
 
 - Chaque extrait indique sa langue (en français, en malagasy, en polonais, en anglais) et sa référence dans le *Petit Journal* (par exemple, le numéro de paragraphe).
@@ -53,13 +55,14 @@ Démarche recommandée :
 
 ## Structure du projet
 
-- `docs/` : application Web GitHub Pages (`index.html`, `apropos.html`, `devotions.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `assets/`, `data/`).
+- `docs/` : application Web GitHub Pages (`index.html`, `apropos.html`, `devotions.html`, `salon.html`, `styles.css`, `app.js`, `ui.js`, `salon.js`, `sw.js`, `manifest.webmanifest`, `assets/`, `data/`).
+- `worker/` : serveur temps réel Cloudflare Worker + Durable Object SQLite pour le salon (`wrangler.toml`, `src/index.js`).
 - `assets/logo.png` : logo principal du dépôt.
 - `app.py` & `tests/` : bot Flask Messenger et tests (`pytest`).
 - `BRANDING.md` : charte éditoriale et visuelle.
 - `LICENSE` & `NOTICE` : licence Apache-2.0 du code et exclusion des contenus tiers.
 
-Architecture envisagée :
+Architecture évolutive envisagée (niveau 2 optionnel, en complément du flux actuel GitHub Issues + e-mail de `CONTRIBUTING.md`) :
 
 ```text
 App Vue
