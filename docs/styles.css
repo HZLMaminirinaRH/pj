@@ -303,5 +303,5 @@ input[type="search"] { flex: 1 1 220px; }
 .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:0.35rem;background:#4ade80}
 .status-dot.off{background:#94a3b8}
 
-.actions-row{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center}
+.actions-row{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between}.actions-row .toast{flex-basis:100%}
 .actions-row .btn{display:inline-flex;align-items:center;justify-content:center;height:2.35rem;padding:0 0.85rem;line-height:1;box-sizing:border-box}
