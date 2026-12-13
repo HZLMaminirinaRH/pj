@@ -9,7 +9,6 @@ Le **Salon de lecture** de *Diary Kelin'i masimbavy Faustine* permet aux lecteur
 
 ## 3. Règles de conduite & mesures anti-abus
 - **Échanges respectueux** : bienveillance mutuelle, absence de propos offensants, haineux ou diffamatoires.
-- **Aucune donnée personnelle** : ne publiez pas votre nom complet, numéro de téléphone, adresse, e-mail ou information privée d'un tiers.
 - **Anti-spam** : messages en texte brut limités à 450 caractères, sans pièces jointes ni liens URL (`http://` / `https://`), avec limitation de fréquence d'envoi.
 
 ## 4. Signalement et modération
