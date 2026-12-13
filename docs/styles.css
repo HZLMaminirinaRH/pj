@@ -12,6 +12,10 @@
 
 * { box-sizing: border-box; }
 
+html, body {
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -199,7 +203,7 @@ input[type="search"] { flex: 1 1 220px; }
 
 .excerpt-text {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.08rem;
+  font-size: var(--excerpt-size, 1.08rem);
   line-height: 1.8;
   color: #f8fafc;
 }
@@ -230,7 +234,48 @@ input[type="search"] { flex: 1 1 220px; }
   padding: 0 1rem;
   font-size: 0.82rem;
   color: var(--muted);
-  text-align: center;
+  text-align: justify;
 }
 
 .site-footer a { color: #fca5a5; }
+
+.copyright-line {
+  text-align: left;
+  margin-top: 0.75rem;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #fca5a5;
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+
+.zoom-controls {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.btn-zoom {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.78rem;
+  border-radius: 8px;
+}
+
+.contact-dialog {
+  margin: auto;
+  padding: 1.4rem;
+  max-width: 420px;
+  width: calc(100% - 2rem);
+  color: var(--text, #f3f4f6);
+  border-radius: 18px;
+}
+
+.contact-dialog::backdrop {
+  background: rgba(3, 3, 5, 0.72);
+  backdrop-filter: blur(6px);
+}

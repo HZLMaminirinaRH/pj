@@ -1,4 +1,4 @@
-const CACHE_NAME = "pj-cache-v3";
+const CACHE_NAME = "pj-cache-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   "./apropos.html",
   "./styles.css",
   "./app.js",
+  "./ui.js",
   "./manifest.webmanifest",
   "./assets/logo.png",
   "./assets/bg-mountains.svg",
