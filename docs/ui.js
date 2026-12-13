@@ -150,3 +150,34 @@
   window.addEventListener("online", ping);
   window.addEventListener("offline", () => { el.textContent = ""; });
 })();
+
+(() => {
+  const play = document.getElementById("speak-btn");
+  const stop = document.getElementById("stop-speak-btn");
+  const txt = document.getElementById("excerpt-text");
+  const lb = document.getElementById("lang-badge");
+  if (!play || !stop || !txt) return;
+
+  const halt = () => {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    play.classList.remove("is-speaking");
+  };
+
+  play.addEventListener("click", () => {
+    if (!("speechSynthesis" in window)) return;
+    halt();
+    const content = (txt.innerText || "").trim();
+    if (!content) return;
+    const u = new SpeechSynthesisUtterance(content);
+    const code = (lb ? lb.textContent : "FR").trim().toLowerCase();
+    u.lang = code === "en" ? "en-US" : code === "pl" ? "pl-PL" : "fr-FR";
+    u.rate = 0.98;
+    u.onstart = () => play.classList.add("is-speaking");
+    u.onend = () => play.classList.remove("is-speaking");
+    u.onerror = () => play.classList.remove("is-speaking");
+    window.speechSynthesis.speak(u);
+  });
+
+  stop.addEventListener("click", halt);
+  document.addEventListener("pj:render", halt);
+})();
