@@ -32,6 +32,7 @@ export class SalonRoom {
       CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, session_id TEXT, pseudo TEXT, text TEXT, created_at INTEGER, hidden INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS reports (msg_id TEXT, session_id TEXT, reason TEXT, created_at INTEGER, PRIMARY KEY (msg_id, session_id));
       CREATE TABLE IF NOT EXISTS bans (session_id TEXT PRIMARY KEY, expires_at INTEGER);
+      CREATE TABLE IF NOT EXISTS presence (session_id TEXT PRIMARY KEY, seen_at INTEGER);
     `);
   }
 
@@ -40,6 +41,7 @@ export class SalonRoom {
     this.sql.exec("DELETE FROM messages WHERE created_at < ?", cut);
     this.sql.exec("DELETE FROM reports WHERE created_at < ?", cut);
     this.sql.exec("DELETE FROM bans WHERE expires_at < ?", Date.now());
+    this.sql.exec("DELETE FROM presence WHERE seen_at < ?", Date.now() - 90000);
   }
 
   async alarm() {
@@ -68,6 +70,15 @@ export class SalonRoom {
       const pair = new WebSocketPair();
       this.ctx.acceptWebSocket(pair[1]);
       return new Response(null, { status: 101, webSocket: pair[0] });
+    }
+
+    if ((req.method === "GET" || req.method === "POST") && url.pathname === "/presence") {
+      const sid = (url.searchParams.get("sid") || "").slice(0, 64);
+      const now = Date.now();
+      if (sid) this.sql.exec("INSERT OR REPLACE INTO presence (session_id, seen_at) VALUES (?, ?)", sid, now);
+      const c = this.sql.exec("SELECT COUNT(*) AS c FROM presence WHERE seen_at > ?", now - 90000).one().c;
+      const online = Math.max(c, this.ctx.getWebSockets().length);
+      return json({ online }, 200, req);
     }
 
     if (req.method === "GET" && url.pathname === "/messages") {

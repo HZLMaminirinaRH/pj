@@ -128,3 +128,25 @@
   fdlg.querySelector("#fav-close").addEventListener("click", () => fdlg.close());
   sync();
 })();
+
+(() => {
+  const el = document.getElementById("online-count");
+  if (!el) return;
+  let sid = sessionStorage.getItem("pj_sid_v1");
+  if (!sid) {
+    sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2));
+    sessionStorage.setItem("pj_sid_v1", sid);
+  }
+  const ping = async () => {
+    if (!navigator.onLine) { el.textContent = ""; return; }
+    try {
+      const r = await fetch("https://pj-salon-worker.rahajarisonahmaminirina.workers.dev/presence?sid=" + encodeURIComponent(sid));
+      const d = await r.json();
+      if (typeof d.online === "number") el.textContent = "· " + d.online;
+    } catch {}
+  };
+  ping();
+  setInterval(ping, 45000);
+  window.addEventListener("online", ping);
+  window.addEventListener("offline", () => { el.textContent = ""; });
+})();
