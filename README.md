@@ -62,7 +62,10 @@ Démarche recommandée :
 - `BRANDING.md` : charte éditoriale et visuelle.
 - `LICENSE` & `NOTICE` : licence Apache-2.0 du code et exclusion des contenus tiers.
 
-Architecture évolutive envisagée (niveau 2 optionnel, en complément du flux actuel GitHub Issues + e-mail de `CONTRIBUTING.md`) :
+Évolution du flux de contribution (Git reste la source de vérité publiée) :
+
+- **Niveau 1 (actuel)** : soumissions via GitHub Issues ou e-mail ([CONTRIBUTING.md](CONTRIBUTING.md)), validation humaine et publication directe dans Git (`docs/data/`).
+- **Niveau 2 (évolutif)** : branchement futur d’un formulaire web (ou du Cloudflare Worker déjà actif) pour recevoir des propositions structurées et ouvrir automatiquement une Issue ou Pull Request GitHub :
 
 ```text
 App Vue
