@@ -154,30 +154,71 @@
 (() => {
   const play = document.getElementById("speak-btn");
   const stop = document.getElementById("stop-speak-btn");
+  const chainBtn = document.getElementById("chain-speak-btn");
+  const nextBtn = document.getElementById("next-btn");
   const txt = document.getElementById("excerpt-text");
   const lb = document.getElementById("lang-badge");
   if (!play || !stop || !txt) return;
 
+  let chain = false;
+  let autoNext = false;
+  let gen = 0;
+
+  const setChain = (on) => {
+    chain = !!on;
+    if (chainBtn) {
+      chainBtn.classList.toggle("is-active", chain);
+      chainBtn.setAttribute("aria-pressed", String(chain));
+    }
+  };
+
   const halt = () => {
+    gen += 1;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     play.classList.remove("is-speaking");
   };
 
-  play.addEventListener("click", () => {
+  const speakCurrent = () => {
     if (!("speechSynthesis" in window)) return;
     halt();
     const content = (txt.innerText || "").trim();
     if (!content) return;
+    const myGen = ++gen;
     const u = new SpeechSynthesisUtterance(content);
     const code = (lb ? lb.textContent : "FR").trim().toLowerCase();
     u.lang = code === "en" ? "en-US" : code === "pl" ? "pl-PL" : "fr-FR";
     u.rate = 0.98;
-    u.onstart = () => play.classList.add("is-speaking");
-    u.onend = () => play.classList.remove("is-speaking");
-    u.onerror = () => play.classList.remove("is-speaking");
+    u.onstart = () => { if (myGen === gen) play.classList.add("is-speaking"); };
+    u.onend = () => {
+      if (myGen !== gen) return;
+      play.classList.remove("is-speaking");
+      if (chain && nextBtn && !nextBtn.disabled) {
+        autoNext = true;
+        nextBtn.click();
+      } else if (chain) {
+        setChain(false);
+      }
+    };
+    u.onerror = () => { if (myGen === gen) play.classList.remove("is-speaking"); };
     window.speechSynthesis.speak(u);
-  });
+  };
 
-  stop.addEventListener("click", halt);
-  document.addEventListener("pj:render", halt);
+  play.addEventListener("click", speakCurrent);
+  stop.addEventListener("click", () => { autoNext = false; setChain(false); halt(); });
+  if (chainBtn) {
+    chainBtn.addEventListener("click", () => {
+      setChain(!chain);
+      if (chain && ("speechSynthesis" in window) && !window.speechSynthesis.speaking) {
+        speakCurrent();
+      }
+    });
+  }
+  document.addEventListener("pj:render", () => {
+    if (autoNext) {
+      autoNext = false;
+      if (chain) setTimeout(speakCurrent, 120);
+      return;
+    }
+    halt();
+  });
 })();

@@ -313,3 +313,6 @@ input[type="search"] { flex: 1 1 220px; }
 .nav-row{gap:0.32rem}
 .nav-row .btn{padding:0.54rem 0.55rem;white-space:nowrap}
 #speak-btn,#stop-speak-btn{padding:0.54rem 0.5rem}
+
+#chain-speak-btn{padding:0.54rem 0.5rem}
+#chain-speak-btn.is-active{border-color:rgba(248,113,113,0.75);background:rgba(248,113,113,0.16);color:#fecaca}

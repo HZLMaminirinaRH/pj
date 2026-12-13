@@ -1,4 +1,4 @@
-const CACHE_NAME = "pj-cache-v15";
+const CACHE_NAME = "pj-cache-v16";
 const CORE_ASSETS = [
   "./",
   "./index.html",
