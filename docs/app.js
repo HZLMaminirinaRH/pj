@@ -160,6 +160,17 @@ function loadLanguage(code, targetNumero) {
   applyFilters(targetNumero);
 }
 
+function detectPreferredLang(available) {
+  const codes = available.map((l) => l.code);
+  const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "fr"]).map((l) => l.toLowerCase().split("-")[0]);
+  for (const l of langs) {
+    if (codes.includes(l)) return l;
+  }
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+  if (tz.includes("antananarivo") && codes.includes("mg")) return "mg";
+  return codes.includes("fr") ? "fr" : (codes[0] || "fr");
+}
+
 async function init() {
   try {
     const picsRes = await fetch("data/pics.json");
@@ -186,7 +197,7 @@ async function init() {
 
   const hash = location.hash.replace("#", "");
   const parts = hash.split("-");
-  const initLang = state.datasets[parts[0]] ? parts[0] : (available[0]?.code || "fr");
+  const initLang = state.datasets[parts[0]] ? parts[0] : detectPreferredLang(available);
   const initNum = parts.length > 1 ? parts.slice(1).join("-") : (parts[0] && !state.datasets[parts[0]] ? parts[0] : "");
 
   if (state.datasets[initLang]) {

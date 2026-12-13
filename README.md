@@ -51,7 +51,7 @@ Démarche recommandée :
 
 ## Structure du projet
 
-- `docs/` : application Web GitHub Pages (`index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `assets/`, `data/`).
+- `docs/` : application Web GitHub Pages (`index.html`, `apropos.html`, `devotions.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `assets/`, `data/`).
 - `assets/logo.png` : logo principal du dépôt.
 - `app.py` & `tests/` : bot Flask Messenger et tests (`pytest`).
 - `BRANDING.md` : charte éditoriale et visuelle.
@@ -81,7 +81,7 @@ Base de données
 
 ## Contributions
 
-Toutes les personnes souhaitant contribuer à l'élargissement des traductions vers d'autres langues vernaculaires sont sollicitées pour soumettre leurs suggestions explicitement à [HZLMaminirinaRH](mailto:hzlmaminirinarh@duck.com). Il en va de même pour la mise à jour des traductions et l'amélioration de l'expérience utilisateur.
+Toutes les personnes souhaitant contribuer à l'élargissement des traductions vers d'autres langues vernaculaires sont sollicitées pour soumettre leurs suggestions via le formulaire GitHub (un [compte GitHub gratuit](https://github.com/signup) est requis pour ouvrir une Issue) ou directement par e-mail à [HZLMaminirinaRH](mailto:hzlmaminirinarh@duck.com). Il en va de même pour la mise à jour des traductions et l'amélioration de l'expérience utilisateur.
 
 Un flux de validation simple pourrait être :
 
