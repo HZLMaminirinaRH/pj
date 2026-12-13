@@ -288,3 +288,17 @@ input[type="search"] { flex: 1 1 220px; }
 .fav-item{display:flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:0.5rem 0.65rem}
 .fav-jump{background:none;border:none;color:inherit;text-align:left;flex:1;cursor:pointer;font:inherit;padding:0}
 .fav-jump small{display:block;color:var(--muted,#cbd5e1);font-size:0.78rem}
+
+.salon-banner{background:rgba(220,38,38,0.14);border:1px solid rgba(248,113,113,0.3);border-radius:12px;padding:0.55rem 0.9rem;font-size:0.84rem;text-align:center;margin-bottom:1rem;color:#fecaca}
+.salon-feed{display:flex;flex-direction:column;gap:0.75rem;min-height:280px;max-height:54vh;overflow-y:auto;padding-right:0.25rem}
+.salon-msg{display:flex;gap:0.65rem;align-items:flex-start}
+.salon-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;border:1px solid rgba(255,255,255,0.25)}
+.salon-bubble{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:0.6rem 0.85rem}
+.salon-meta{display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--muted,#cbd5e1);margin-bottom:0.25rem}
+.salon-meta strong{color:#fca5a5;font-size:0.84rem}
+.salon-report-btn{margin-left:auto;background:none;border:none;color:var(--muted,#cbd5e1);cursor:pointer;font-size:1rem;padding:0 0.25rem}
+.salon-text{margin:0;font-size:0.95rem;line-height:1.45;word-break:break-word}
+.salon-form{display:flex;gap:0.5rem;margin-top:1rem;padding-top:0.85rem;border-top:1px solid rgba(255,255,255,0.14)}
+.salon-form input{flex:1;min-width:0;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:0.6rem 0.85rem;color:var(--text,#f8fafc);font-size:0.95rem}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:0.35rem;background:#4ade80}
+.status-dot.off{background:#94a3b8}

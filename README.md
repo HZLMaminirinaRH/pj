@@ -85,6 +85,10 @@ Base de données
 
 Les consignes pour proposer une correction, une traduction ou une amélioration sont détaillées dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## CGU & Données du salon
+
+Les règles de conduite, la politique de conservation (24 h) et la modération du salon collectif sont détaillées dans [CGU.md](CGU.md).
+
 ## Licence
 
 Le code de ce projet est distribué sous licence Apache-2.0.

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salon de lecture — Diary Kelin'i masimbavy Faustine</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta name="theme-color" content="#030305">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-scene" aria-hidden="true"></div>
+  <header class="site-header glass">
+    <div class="header-inner">
+      <img src="assets/logo.png" alt="Logo" class="logo">
+      <div class="title-block">
+        <h1>Salon de lecture</h1>
+        <p class="subtitle">Pseudonyme temporaire — visible par les membres du salon</p>
+      </div>
+      <a href="index.html" class="btn btn-outline" style="margin-left:auto;text-decoration:none;">◀ Extraits</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card glass">
+      <div class="card-body">
+        <div class="meta-row">
+          <span id="net-status" class="ref-badge"><span class="status-dot"></span>En ligne</span>
+          <span id="pseudo-badge" class="lang-badge">Lys-482</span>
+        </div>
+        <div class="salon-banner">Échanges respectueux · Pas de données personnelles · Messages supprimés après 24h</div>
+        <div id="salon-feed" class="salon-feed" aria-live="polite"></div>
+        <form id="salon-form" class="salon-form">
+          <input id="salon-input" type="text" maxlength="450" placeholder="Écrire un message…" autocomplete="off" required>
+          <button id="salon-send" type="submit" class="btn btn-primary" aria-label="Envoyer">➤</button>
+        </form>
+        <p id="salon-note" class="status-line" style="margin-top:0.5rem;"></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="index.html">Extraits</a> · <a href="apropos.html">À propos &amp; CGU</a> · <a href="devotions.html">Dévotions &amp; 15h00</a></p>
+    <p class="copyright-line">Copyright © <button type="button" class="link-btn contact-trigger">HZLMaminirinaRH</button> <em class="auto-year">2026</em></p>
+  </footer>
+  <script src="ui.js"></script>
+  <script src="salon.js"></script>
+</body>
+</html>
