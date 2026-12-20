@@ -58,8 +58,12 @@ export class SalonRoom {
   }
 
   isMod(req) {
+    const expected = String(this.env.MOD_TOKEN || "");
     const tok = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-    return Boolean(this.env.MOD_TOKEN && tok === this.env.MOD_TOKEN);
+    if (!expected || tok.length !== expected.length) return false;
+    let diff = 0;
+    for (let i = 0; i < expected.length; i++) diff |= tok.charCodeAt(i) ^ expected.charCodeAt(i);
+    return diff === 0;
   }
 
   async fetch(req) {
@@ -67,15 +71,21 @@ export class SalonRoom {
     this.cleanup();
 
     if (url.pathname === "/ws" && req.headers.get("Upgrade") === "websocket") {
+      const origin = req.headers.get("Origin") || "";
+      if (origin && !ALLOWED.has(origin)) return json({ error: "Origine refusée." }, 403, req);
+      if (this.ctx.getWebSockets().length >= 200) return json({ error: "Salon complet." }, 503, req);
       const pair = new WebSocketPair();
       this.ctx.acceptWebSocket(pair[1]);
       return new Response(null, { status: 101, webSocket: pair[0] });
     }
 
     if ((req.method === "GET" || req.method === "POST") && url.pathname === "/presence") {
-      const sid = (url.searchParams.get("sid") || "").slice(0, 64);
+      const sid = (url.searchParams.get("sid") || "").trim();
       const now = Date.now();
-      if (sid) this.sql.exec("INSERT OR REPLACE INTO presence (session_id, seen_at) VALUES (?, ?)", sid, now);
+      if (/^[A-Za-z0-9_-]{8,64}$/.test(sid)) {
+        const cur = this.sql.exec("SELECT COUNT(*) AS c FROM presence WHERE seen_at > ?", now - 90000).one().c;
+        if (cur < 500) this.sql.exec("INSERT OR REPLACE INTO presence (session_id, seen_at) VALUES (?, ?)", sid, now);
+      }
       const c = this.sql.exec("SELECT COUNT(*) AS c FROM presence WHERE seen_at > ?", now - 90000).one().c;
       const online = Math.max(c, this.ctx.getWebSockets().length);
       return json({ online }, 200, req);
@@ -111,6 +121,10 @@ export class SalonRoom {
       const sid = String(b.session_id || "").slice(0, 64);
       const reason = b.reason === "spam" || b.reason === "offensant" ? b.reason : "";
       if (!id || !sid || !reason) return json({ error: "Signalement invalide." }, 400, req);
+      const banned = this.sql.exec("SELECT 1 FROM bans WHERE session_id = ? AND expires_at > ?", sid, Date.now()).toArray();
+      if (banned.length) return json({ error: "Session suspendue." }, 403, req);
+      const exists = this.sql.exec("SELECT 1 FROM messages WHERE id = ? AND hidden = 0", id).toArray();
+      if (!exists.length) return json({ ok: true }, 200, req);
       this.sql.exec("INSERT OR IGNORE INTO reports (msg_id, session_id, reason, created_at) VALUES (?, ?, ?, ?)", id, sid, reason, Date.now());
       const c = this.sql.exec("SELECT COUNT(*) AS c FROM reports WHERE msg_id = ?", id).one().c;
       if (c >= 3) {
