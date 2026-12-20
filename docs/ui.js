@@ -112,7 +112,7 @@
       const j = document.createElement("button");
       j.type = "button";
       j.className = "fav-jump";
-      j.innerHTML = `<strong>§ ${f.numero}</strong> · ${f.chapitre}<small>${f.snippet}</small>`;
+      const st=document.createElement("strong");st.textContent=`§ ${f.numero}`;const sm=document.createElement("small");sm.textContent=f.snippet||"";j.append(st,` · ${f.chapitre||""}`,sm);
       j.addEventListener("click", () => { if (window.pjJumpTo) window.pjJumpTo(f.numero); fdlg.close(); });
       const del = document.createElement("button");
       del.type = "button";
