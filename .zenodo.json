@@ -1,0 +1,20 @@
+{
+  "title": "Diary Kelin'i masimbavy Faustine",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "description": "Mini application Web PWA hors ligne pour découvrir, écouter et partager des extraits du Petit Journal de sainte Faustine (Helena Kowalska), accompagnée d'un salon collectif éphémère.",
+  "creators": [
+    {
+      "name": "HZLMaminirinaRH",
+      "orcid": "0009-0009-2048-2688"
+    }
+  ],
+  "keywords": [
+    "pwa",
+    "offline-first",
+    "petit-journal",
+    "sainte-faustine",
+    "french",
+    "malagasy"
+  ]
+}

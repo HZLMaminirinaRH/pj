@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Si vous utilisez cette application, veuillez la citer comme suit."
+title: "Diary Kelin'i masimbavy Faustine"
+version: 1.1.0
+license: Apache-2.0
+repository-code: "https://github.com/HZLMaminirinaRH/pj"
+url: "https://hzlmaminirinarh.github.io/pj/"
+authors:
+  - alias: "HZLMaminirinaRH"
+    email: "hzlmaminirinarh@duck.com"
+    orcid: "https://orcid.org/0009-0009-2048-2688"
