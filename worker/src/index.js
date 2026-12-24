@@ -15,6 +15,30 @@ function json(data, status, req) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", ...cors(req) } });
 }
 
+const b64u = (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const encJson = (obj) => b64u(new TextEncoder().encode(JSON.stringify(obj)));
+
+async function signAppJwt(appId, pem) {
+  const clean = String(pem).replace(/\\n/g, "\n").replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const der = Uint8Array.from(atob(clean), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const now = Math.floor(Date.now() / 1000);
+  const input = `${encJson({ alg: "RS256", typ: "JWT" })}.${encJson({ iat: now - 60, exp: now + 540, iss: String(appId).trim() })}`;
+  const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(input)));
+  return `${input}.${b64u(sig)}`;
+}
+
+async function getGhToken(env, repo) {
+  const jwt = await signAppJwt(env.GH_APP_ID, env.GH_APP_PRIVATE_KEY);
+  const r = await fetch(`https://api.github.com/app/installations/${String(env.GH_INSTALLATION_ID).trim()}/access_tokens`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${jwt}`, Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "pj-salon-worker" },
+    body: JSON.stringify({ repositories: [repo], permissions: { issues: "write" } })
+  });
+  if (!r.ok) throw new Error("gh_token_failed");
+  return (await r.json()).token;
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
@@ -171,7 +195,7 @@ export class SalonRoom {
       const texte = String(b.texte || "").trim();
       if (!types.has(type)) return json({ error: "Type invalide." }, 400, req);
       if (texte.length < 10 || texte.length > 4000) return json({ error: "Texte : 10 à 4000 car." }, 400, req);
-      if (!this.env.GITHUB_TOKEN) return json({ error: "Service non configuré." }, 503, req);
+      if (!this.env.GH_APP_ID || !this.env.GH_INSTALLATION_ID || !this.env.GH_APP_PRIVATE_KEY) return json({ error: "Service non configuré." }, 503, req);
       const just = String(b.justification || "").trim().slice(0, 1500);
       const src = String(b.source || "").trim().slice(0, 500);
       const aut = (String(b.auteur || "").trim() || "Anonyme").slice(0, 80);
@@ -186,7 +210,8 @@ export class SalonRoom {
       const ref = [ch ? `Ch. ${ch}` : "", num ? `n°${num}` : ""].filter(Boolean).join(" ") || "Général";
       const title = `[Contribution] ${type} (${lang}) — ${ref}`;
       const body = [`**Type :** ${type}`, `**Langue :** ${lang}`, `**Référence :** ${ref}`, `**Auteur :** ${aut}`, src ? `**Source :** ${src}` : "", "", "### Proposition", texte, just ? `\n### Justification\n${just}` : "", "", "_Soumis via le formulaire Niveau 2 (non publié automatiquement)._"].filter(Boolean).join("\n");
-      const gh = await fetch("https://api.github.com/repos/HZLMaminirinaRH/pj/issues", { method: "POST", headers: { Authorization: `Bearer ${this.env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "pj-salon-worker" }, body: JSON.stringify({ title, body, labels: ["contribution"] }) });
+      let tk; try { tk = await getGhToken(this.env, "pj"); } catch { return json({ error: "Auth GitHub indisponible." }, 502, req); }
+      const gh = await fetch("https://api.github.com/repos/HZLMaminirinaRH/pj/issues", { method: "POST", headers: { Authorization: `Bearer ${tk}`, Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "pj-salon-worker" }, body: JSON.stringify({ title, body, labels: ["contribution"] }) });
       if (!gh.ok) return json({ error: "Envoi vers GitHub impossible." }, 502, req);
       const j = await gh.json();
       return json({ ok: true, issue_number: j.number, issue_url: j.html_url }, 201, req);

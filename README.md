@@ -74,7 +74,7 @@ PWA (docs/contribuer.html)
           ▼
 Cloudflare Worker (worker/src/index.js)
   ├─ Validation, honeypot & rate-limit (5/h)
-  └─ Ouverture d'une Issue GitHub (GITHUB_TOKEN)
+  └─ Ouverture d'une Issue GitHub (GitHub App)
           │
           ▼
 API serveur
