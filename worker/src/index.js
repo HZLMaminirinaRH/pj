@@ -33,6 +33,7 @@ export class SalonRoom {
       CREATE TABLE IF NOT EXISTS reports (msg_id TEXT, session_id TEXT, reason TEXT, created_at INTEGER, PRIMARY KEY (msg_id, session_id));
       CREATE TABLE IF NOT EXISTS bans (session_id TEXT PRIMARY KEY, expires_at INTEGER);
       CREATE TABLE IF NOT EXISTS presence (session_id TEXT PRIMARY KEY, seen_at INTEGER);
+      CREATE TABLE IF NOT EXISTS contrib_limits (ip_hash TEXT PRIMARY KEY, win INTEGER, cnt INTEGER);
     `);
   }
 
@@ -153,6 +154,42 @@ export class SalonRoom {
         this.broadcast({ type: "ban", session_id: s });
         return json({ ok: true }, 200, req);
       }
+    }
+
+    if (req.method === "POST" && url.pathname === "/contribute") {
+      const origin = req.headers.get("Origin") || "";
+      if (origin && !ALLOWED.has(origin)) return json({ error: "Origine non autorisée." }, 403, req);
+      const b = await req.json().catch(() => null);
+      if (!b || typeof b !== "object") return json({ error: "Requête invalide." }, 400, req);
+      if (String(b.website || "").trim()) return json({ ok: true }, 200, req);
+      if (!b.confirm_submission || !b.confirm_rights) return json({ error: "Veuillez cocher les deux confirmations." }, 400, req);
+      const types = new Set(["correction", "traduction", "note", "amelioration"]);
+      const type = String(b.type || "").trim();
+      const lang = String(b.lang || "fr").trim().slice(0, 30);
+      const ch = String(b.chapitre || "").trim().slice(0, 20);
+      const num = String(b.numero || "").trim().slice(0, 20);
+      const texte = String(b.texte || "").trim();
+      if (!types.has(type)) return json({ error: "Type invalide." }, 400, req);
+      if (texte.length < 10 || texte.length > 4000) return json({ error: "Texte : 10 à 4000 car." }, 400, req);
+      if (!this.env.GITHUB_TOKEN) return json({ error: "Service non configuré." }, 503, req);
+      const just = String(b.justification || "").trim().slice(0, 1500);
+      const src = String(b.source || "").trim().slice(0, 500);
+      const aut = (String(b.auteur || "").trim() || "Anonyme").slice(0, 80);
+      const ip = req.headers.get("CF-Connecting-IP") || "local";
+      const dig = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+      const iph = [...new Uint8Array(dig)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 24);
+      const now = Date.now(), W = 3600000;
+      const row = this.sql.exec("SELECT win, cnt FROM contrib_limits WHERE ip_hash = ?", iph).toArray()[0];
+      const cnt = row && now - row.win < W ? row.cnt : 0;
+      if (cnt >= 5) return json({ error: "Trop de soumissions. Réessayez plus tard." }, 429, req);
+      this.sql.exec("INSERT OR REPLACE INTO contrib_limits (ip_hash, win, cnt) VALUES (?, ?, ?)", iph, cnt ? row.win : now, cnt + 1);
+      const ref = [ch ? `Ch. ${ch}` : "", num ? `n°${num}` : ""].filter(Boolean).join(" ") || "Général";
+      const title = `[Contribution] ${type} (${lang}) — ${ref}`;
+      const body = [`**Type :** ${type}`, `**Langue :** ${lang}`, `**Référence :** ${ref}`, `**Auteur :** ${aut}`, src ? `**Source :** ${src}` : "", "", "### Proposition", texte, just ? `\n### Justification\n${just}` : "", "", "_Soumis via le formulaire Niveau 2 (non publié automatiquement)._"].filter(Boolean).join("\n");
+      const gh = await fetch("https://api.github.com/repos/HZLMaminirinaRH/pj/issues", { method: "POST", headers: { Authorization: `Bearer ${this.env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "pj-salon-worker" }, body: JSON.stringify({ title, body, labels: ["contribution"] }) });
+      if (!gh.ok) return json({ error: "Envoi vers GitHub impossible." }, 502, req);
+      const j = await gh.json();
+      return json({ ok: true, issue_number: j.number, issue_url: j.html_url }, 201, req);
     }
 
     return json({ error: "Not found" }, 404, req);

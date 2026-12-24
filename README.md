@@ -65,13 +65,16 @@ Démarche recommandée :
 Évolution du flux de contribution (Git reste la source de vérité publiée) :
 
 - **Niveau 1 (actuel)** : soumissions via GitHub Issues ou e-mail ([CONTRIBUTING.md](CONTRIBUTING.md)), validation humaine et publication directe dans Git (`docs/data/`).
-- **Niveau 2 (évolutif)** : branchement futur d’un formulaire web (ou du Cloudflare Worker déjà actif) pour recevoir des propositions structurées et ouvrir automatiquement une Issue ou Pull Request GitHub :
+- **Niveau 2 (actif)** : [formulaire web accessible sans compte GitHub](https://hzlmaminirinarh.github.io/pj/contribuer.html) (`docs/contribuer.html`) relié au Cloudflare Worker (`POST /contribute`, anti-spam par hash SHA-256 + honeypot), qui ouvre automatiquement une Issue GitHub pour relecture humaine :
 
 ```text
-App Vue
-  ├─ Formulaire de contribution
-  ├─ Espace de suivi du contributeur
-  └─ Tableau de modération
+PWA (docs/contribuer.html)
+  └─ Formulaire sans compte GitHub
+          │  POST /contribute
+          ▼
+Cloudflare Worker (worker/src/index.js)
+  ├─ Validation, honeypot & rate-limit (5/h)
+  └─ Ouverture d'une Issue GitHub (GITHUB_TOKEN)
           │
           ▼
 API serveur

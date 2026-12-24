@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contribuer — Diary Kelin'i masimbavy Faustine</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta name="theme-color" content="#7c2d12">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .cf-grid{display:grid;gap:0.75rem}
+    .cf-row{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem}
+    @media(max-width:520px){.cf-row{grid-template-columns:1fr}}
+    .cf-label{display:block;font-size:0.9rem;font-weight:600;margin-bottom:0.25rem}
+    .cf-in{width:100%;box-sizing:border-box;padding:0.55rem 0.65rem;border-radius:8px;border:1px solid rgba(255,255,255,0.22);background:rgba(15,23,42,0.65);color:#f8fafc;font:inherit;font-size:0.95rem}
+    .cf-check{display:flex;gap:0.5rem;align-items:flex-start;font-size:0.88rem;line-height:1.4}
+    .cf-hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+    .cf-msg{margin-top:0.65rem;font-size:0.92rem;line-height:1.45}
+    .cf-ok{color:#86efac}.cf-err{color:#fca5a5}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="assets/logo.png" alt="Logo Diary Kelin'i masimbavy Faustine" class="logo">
+      <div class="header-text">
+        <h1>Proposer une contribution</h1>
+        <p class="subtitle">Aucun compte GitHub requis</p>
+      </div>
+      <a href="index.html" class="btn btn-outline" style="margin-left:auto;text-decoration:none;">◀ Extraits</a>
+    </div>
+  </header>
+  <main class="container">
+    <article class="card glass">
+      <div class="card-body excerpt-text">
+        <div class="meta-row"><span class="ref-badge">Simple &amp; ouvert</span><span class="lang-badge">Relecture humaine</span></div>
+        <p style="margin-bottom:0.8rem;">Proposez une correction, une traduction ou une amélioration directement ici, <strong>sans avoir besoin de compte ni de connaissance de GitHub</strong>. Chaque envoi reste un brouillon en attente de relecture humaine avant toute publication. Vous pouvez aussi écrire par e-mail à <a href="mailto:hzlmaminirinarh@duck.com" style="color:#fca5a5;text-decoration:underline;">hzlmaminirinarh@duck.com</a>.</p>
+        <form id="cf-form" class="cf-grid" novalidate>
+          <div class="cf-row">
+            <div>
+              <label class="cf-label" for="cf-type">Type de proposition *</label>
+              <select id="cf-type" class="cf-in" required>
+                <option value="correction">Correction de texte</option>
+                <option value="traduction">Nouvelle traduction</option>
+                <option value="note">Note ou précision</option>
+                <option value="amelioration">Amélioration de l'app</option>
+              </select>
+            </div>
+            <div>
+              <label class="cf-label" for="cf-lang">Langue</label>
+              <input id="cf-lang" class="cf-in" type="text" value="fr" maxlength="30" placeholder="ex. fr, mg, en">
+            </div>
+          </div>
+          <div class="cf-row">
+            <div>
+              <label class="cf-label" for="cf-ch">Cahier / Chapitre (facultatif)</label>
+              <input id="cf-ch" class="cf-in" type="text" maxlength="20" placeholder="ex. 1">
+            </div>
+            <div>
+              <label class="cf-label" for="cf-num">Numéro d'extrait (facultatif)</label>
+              <input id="cf-num" class="cf-in" type="text" maxlength="20" placeholder="ex. 275">
+            </div>
+          </div>
+          <div>
+            <label class="cf-label" for="cf-texte">Votre proposition * (10 à 4 000 caractères)</label>
+            <textarea id="cf-texte" class="cf-in" rows="5" required maxlength="4000" placeholder="Écrivez ici le texte corrigé, traduit ou votre suggestion..."></textarea>
+          </div>
+          <div>
+            <label class="cf-label" for="cf-just">Justification ou contexte (facultatif)</label>
+            <textarea id="cf-just" class="cf-in" rows="2" maxlength="1500" placeholder="Pourquoi proposez-vous cette modification ?"></textarea>
+          </div>
+          <div class="cf-row">
+            <div>
+              <label class="cf-label" for="cf-src">Source de référence (facultatif)</label>
+              <input id="cf-src" class="cf-in" type="text" maxlength="500" placeholder="Édition, lien, page...">
+            </div>
+            <div>
+              <label class="cf-label" for="cf-aut">Votre nom ou pseudo (facultatif)</label>
+              <input id="cf-aut" class="cf-in" type="text" maxlength="80" placeholder="Anonyme par défaut">
+            </div>
+          </div>
+          <div class="cf-hp" aria-hidden="true"><label>Ne pas remplir <input id="cf-web" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <label class="cf-check"><input id="cf-c1" type="checkbox" required><span>Je comprends que cette proposition est un brouillon public en attente de relecture humaine : elle n'est pas publiée automatiquement et peut être corrigée, refusée ou retirée.</span></label>
+          <label class="cf-check"><input id="cf-c2" type="checkbox" required><span>Je confirme avoir le droit de soumettre ce texte (et ne pas transmettre d'œuvre tierce protégée sans autorisation).</span></label>
+          <p style="font-size:0.82rem;opacity:0.8;">Ne saisissez aucune donnée personnelle sensible (téléphone, adresse, mot de passe) : les propositions validées pour examen sont visibles publiquement.</p>
+          <div><button id="cf-btn" type="submit" class="btn">Envoyer ma proposition</button></div>
+          <p id="cf-msg" class="cf-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </article>
+  </main>
+  <script>
+    const ENDPOINT = "https://pj-salon-worker.rahajarisonahmaminirina.workers.dev/contribute";
+    const f = document.getElementById("cf-form"), b = document.getElementById("cf-btn"), m = document.getElementById("cf-msg");
+    const val = id => document.getElementById(id).value.trim();
+    const show = (txt, cls, url, num) => {
+      m.className = "cf-msg " + cls;
+      m.textContent = txt;
+      if (url) {
+        const a = document.createElement("a");
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.style.cssText = "color:#fca5a5;text-decoration:underline;margin-left:0.35rem;";
+        a.textContent = num ? `Suivre la demande #${num}` : "Voir la demande";
+        m.appendChild(a);
+      }
+    };
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const c1 = document.getElementById("cf-c1").checked, c2 = document.getElementById("cf-c2").checked;
+      const texte = val("cf-texte");
+      if (!c1 || !c2) return show("Veuillez cocher les deux cases de confirmation.", "cf-err");
+      if (texte.length < 10) return show("Votre proposition doit contenir au moins 10 caractères.", "cf-err");
+      b.disabled = true; show("Envoi en cours…", "");
+      try {
+        const r = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: val("cf-type"), lang: val("cf-lang") || "fr",
+            chapitre: val("cf-ch"), numero: val("cf-num"),
+            texte, justification: val("cf-just"),
+            source: val("cf-src"), auteur: val("cf-aut"),
+            website: val("cf-web"),
+            confirm_submission: c1, confirm_rights: c2
+          })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) return show(j.error || "Impossible d'envoyer la proposition.", "cf-err");
+        f.reset();
+        show("Merci ! Votre proposition a bien été enregistrée pour relecture humaine.", "cf-ok", j.issue_url, j.issue_number);
+      } catch {
+        show("Connexion impossible. Vérifiez votre réseau ou écrivez à hzlmaminirinarh@duck.com.", "cf-err");
+      } finally { b.disabled = false; }
+    });
+  </script>
+</body>
+</html>

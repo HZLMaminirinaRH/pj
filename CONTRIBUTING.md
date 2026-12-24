@@ -16,4 +16,5 @@ Un flux de validation simple pourrait être :
 - **Attribution des sources** — Afficher clairement la source de chaque extrait et distinguer citation originale, traduction publiée et traduction contributive. Les traductions et éditions peuvent avoir leurs propres droits : obtenir une contribution ne signifie pas automatiquement qu'on a le droit de la publier ou de la redistribuer. Faire préciser les conditions de réutilisation avant soumission et demander un avis juridique si l’application doit diffuser largement le contenu.
 - Les désagréments rencontrés sont aussi priés d'être adressés à [l'auteur de cet outil de diffusion (HZLMaminirinaRH)](mailto:hzlmaminirinarh@duck.com).
 
-- Formulaire direct : [Ouvrir une Issue de contribution](https://github.com/HZLMaminirinaRH/pj/issues/new?template=contribution.yml)
+- **Sans compte GitHub (recommandé)** : [Formulaire web de contribution](https://hzlmaminirinarh.github.io/pj/contribuer.html) (transmis pour relecture humaine)
+- Avec compte GitHub : [Ouvrir une Issue de contribution](https://github.com/HZLMaminirinaRH/pj/issues/new?template=contribution.yml)

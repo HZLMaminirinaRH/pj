@@ -1,7 +1,7 @@
-const CACHE_NAME = "pj-core-v22";
+const CACHE_NAME = "pj-core-v23";
 const MEDIA_CACHE = "pj-media-v1";
 const CORE_ASSETS = [
-  "./", "./index.html", "./devotions.html", "./apropos.html", "./salon.html",
+  "./", "./index.html", "./devotions.html", "./apropos.html", "./contribuer.html", "./salon.html",
   "./styles.css", "./app.js", "./ui.js", "./salon.js", "./manifest.webmanifest",
   "./assets/logo.png", "./assets/bg-mountains.svg",
   "./data/petit_journal_fr.json", "./data/pics.json"
