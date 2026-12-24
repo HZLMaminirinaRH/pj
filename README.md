@@ -4,7 +4,7 @@
 
 # Diary Kelin'i masimbavy Faustine
 
-**Version `v1.2.0`** · [[https://zenodo.org/badge/DOI/10.5281/zenodo.25443905.svg]](https://doi.org/10.5281/zenodo.25443905) · [Application Web](https://hzlmaminirinarh.github.io/pj/) · [Charte (BRANDING.md)](BRANDING.md)
+**Version `v1.2.0`** · [[https://zenodo.org/badge/DOI/10.5281/zenodo.25593021.svg]](https://doi.org/10.5281/zenodo.25593021) · [Application Web](https://hzlmaminirinarh.github.io/pj/) · [Charte (BRANDING.md)](BRANDING.md) · [ORCID: 0009-0009-2048-2688](https://orcid.org/0009-0009-2048-2688)
 
 Mini application Web pour découvrir et partager des extraits du *Petit Journal* de sainte Faustine (Helena Kowalska).
 
